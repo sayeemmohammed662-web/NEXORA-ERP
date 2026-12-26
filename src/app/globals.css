@@ -76,3 +76,81 @@ tr:hover td{background:rgba(14,163,113,.045)}
 }
 .printOnly{display:none}
 @media print{body{background:#fff}.sidebar,.topbar,.toolbar,.tabs,.bottomNav,.noPrint{display:none!important}.main{padding:0}.card{box-shadow:none;border:0}.printOnly{display:block}}
+
+/* ===== 2026-12-26 update: any-colour theme, beautiful background, animation, A4 bill ===== */
+:root{--accent:#0a7a55;--accent2:#0ea371;--accentSoft:#2ee6a8;--accentDark:#06231a}
+body{background:var(--bg)}
+body.bg-mesh{background:
+ radial-gradient(900px 520px at 8% -5%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 60%),
+ radial-gradient(820px 520px at 105% 0%,rgba(201,162,39,.20),transparent 55%),
+ radial-gradient(760px 620px at 50% 115%,color-mix(in srgb,var(--accentSoft) 22%,transparent),transparent 60%),
+ linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--accent) 7%,var(--bg)))}
+body.bg-dots{background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.4px,transparent 1.5px),linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--accent) 8%,var(--bg)));background-size:22px 22px,cover}
+body.bg-glass{background:linear-gradient(135deg,var(--accentDark),color-mix(in srgb,var(--accent) 72%,#000) 55%,var(--accent2))}
+body.bg-glass .card,body.bg-glass .kpi{background:rgba(255,255,255,.93)}
+body.dark.bg-glass .card,body.dark.bg-glass .kpi{background:rgba(18,36,29,.94)}
+body.bg-plain{background:var(--bg)}
+.layout{position:relative}
+.layout:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px 320px at 85% 8%,color-mix(in srgb,var(--accentSoft) 16%,transparent),transparent 65%);animation:bgFloat 14s ease-in-out infinite alternate}
+.main,.sidebar{position:relative;z-index:1}
+.sidebar{background:linear-gradient(180deg,var(--accentDark),color-mix(in srgb,var(--accent) 58%,#02120c))}
+.logoMark{background:linear-gradient(135deg,var(--accentSoft),var(--accent))}
+.navItem{transition:all .28s cubic-bezier(.22,1,.36,1)}
+.navItem.on{background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 45%,transparent);transform:translateX(3px)}
+[dir=rtl] .navItem.on{transform:translateX(-3px)}
+.btn{background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.ghost{background:var(--card);box-shadow:none}.btn.danger{background:var(--red);box-shadow:none}
+.card,.kpi{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.kpi:hover{transform:translateY(-3px)}
+.kpi:before{background:linear-gradient(var(--accentSoft),var(--accent))}
+.tab{transition:all .25s}.tab.on{background:var(--accentDark);border-color:var(--accentDark)}
+.bar{background:linear-gradient(var(--accentSoft),var(--accent));transition:height .8s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes bgFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-40px,26px,0) scale(1.08)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.anim{animation:fadeUp .65s cubic-bezier(.22,1,.36,1) both}
+.anim1{animation-delay:.05s}.anim2{animation-delay:.13s}.anim3{animation-delay:.21s}.anim4{animation-delay:.29s}
+.modal{animation:popIn .28s cubic-bezier(.22,1,.36,1) both}
+/* Kerfa-style animated pipeline board */
+.pipeline{border-radius:20px;padding:18px;color:#eef7f2;background:
+ radial-gradient(700px 300px at 12% 0%,color-mix(in srgb,var(--accentSoft) 34%,transparent),transparent 60%),
+ radial-gradient(620px 320px at 100% 0%,rgba(255,159,67,.28),transparent 55%),
+ linear-gradient(145deg,#101613,#1a241f 55%,color-mix(in srgb,var(--accentDark) 82%,#000));
+ box-shadow:0 22px 55px rgba(0,0,0,.28);overflow:hidden;position:relative}
+.pipeline:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);background-size:220% 100%;animation:shimmer 7s linear infinite;pointer-events:none}
+.pipeHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.pipeHead h2{margin:0;font-size:21px;color:#fff}
+.pipePills{display:flex;gap:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px;position:relative}
+.pipePills button{border:0;background:transparent;color:#cfe3d8;font-weight:750;font-size:12.5px;padding:7px 13px;border-radius:99px;transition:all .35s cubic-bezier(.22,1,.36,1)}
+.pipePills button.on{background:#f4f1ea;color:#17211c;box-shadow:0 5px 16px rgba(0,0,0,.28);transform:scale(1.03)}
+.pipeCols{display:grid;grid-template-columns:repeat(4,minmax(215px,1fr));gap:13px;margin-top:16px;position:relative;overflow-x:auto;padding-bottom:4px}
+.pipeCol{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:15px;padding:12px;min-height:168px;backdrop-filter:blur(8px)}
+.pipeCol h4{margin:0 0 3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b9d4c7;display:flex;justify-content:space-between;gap:8px}
+.pipeTotal{font-size:19px;font-weight:880;color:#fff;margin-bottom:10px}
+.pipeCard{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 11px;margin-bottom:9px;animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;transition:transform .25s,background .25s}
+.pipeCard:hover{transform:translateY(-3px) scale(1.01);background:rgba(255,255,255,.15)}
+.pipeCard b{color:#fff;font-size:13px}.pipeCard .sub{font-size:11.5px;color:#b9d4c7;margin-top:2px}
+.pipeCard .amt{font-weight:850;color:#ffd9a8;margin-top:5px;font-size:13px}
+.avatarDot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--accentSoft),var(--accent));color:#04231a;font-weight:900;font-size:11px;margin-inline-end:6px;vertical-align:middle}
+.colorSwatches{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.25);padding:0;transition:transform .2s}
+.swatch:hover{transform:scale(1.14)}.swatch.on{outline:3px solid var(--accent);outline-offset:2px}
+input[type=color]{width:52px;height:40px;padding:3px;cursor:pointer}
+.warnBox{background:#fff7e8;border:1px solid #f2c879;color:#7a5200;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55}
+body.dark .warnBox{background:#3a2c10;color:#ffd98a}
+.detailBox{background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.65}
+/* A4 bill: exact A4 sheet on screen + print */
+.a4Wrap{display:grid;place-items:center;background:rgba(4,25,18,.35);padding:16px;border-radius:16px}
+.a4Sheet{background:#fff;color:#12211b;width:min(210mm,100%);min-height:min(297mm,150vw);padding:14mm 13mm;box-shadow:0 18px 55px rgba(0,0,0,.35);border-radius:3px;position:relative}
+.a4Sheet table{font-size:12.5px}.a4Sheet th{color:#4c5f56}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ body.printingInvoice{background:#fff!important}
+ body.printingInvoice *{visibility:hidden!important}
+ body.printingInvoice .a4Sheet,body.printingInvoice .a4Sheet *{visibility:visible!important}
+ body.printingInvoice .a4Sheet{position:absolute!important;inset:0 auto auto 0!important;width:210mm!important;min-height:297mm!important;padding:14mm 13mm!important;box-shadow:none!important;border-radius:0!important}
+ body.printingInvoice .noPrint{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

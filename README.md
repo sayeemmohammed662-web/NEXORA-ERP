@@ -71,3 +71,28 @@ branches/companies, backup/restore JSON, audit log).
 4. Switch language to বাংলা / العربية (RTL) from the top bar.
 5. Log in as sales@nexora.erp → only permitted modules appear.
 6. Settings → Backup JSON, then Restore it. Reports → export CSV.
+
+## Update v1.1 (2026-12-26)
+- **A4 bill fixed:** invoice preview is an exact A4 sheet (210×297mm); Print/PDF uses
+  `@page A4` and prints only the bill. POS checkout → "Print A4 Bill" button.
+- **Animated dashboard:** Kerfa-style dark-glass pipeline board (Sales / Purchase / CRM
+  sliding pill tabs, staggered cards, count-up totals), animated KPIs and menus.
+- **Any theme colour:** top-bar 🎨 colour picker + Settings → Appearance (12 presets +
+  custom colour picker); whole app, dashboard and bill recolour. Background designs:
+  Gradient Mesh / Dot Pattern / Dark Glass / Plain, plus light/dark.
+- **Recycle Bin:** every delete (records + bills) goes to 🗑️ Recycle Bin — view, restore
+  (bill restore also fixes stock), delete forever, empty bin. Count badge in menu.
+- **Duplicate bill warning:** same party + date + total + items warns before saving
+  (Sales, Purchase, POS, and re-converting an already-invoiced quotation/order);
+  duplicate bills are badged ⚠️ in the list.
+- **Selling details:** customer full details (group, phone, email, address, TRN, due),
+  date, item name, qty, price, line total and current stock in the list, the bill form
+  and the A4 invoice. Same for suppliers in Purchase.
+- **Add your own:** custom item lines, quick-add item to stock (POS + bill form),
+  quick-add customer (POS + Sales) and supplier (Purchase), custom category/unit/brand.
+- **Profit:** Reports → 💰 Profit (gross/net, margin, profit by item, profit by bill, CSV),
+  profit preview in POS and sales bill form, margin chip per product.
+- **Debit / Credit:** Accounting → ⚖️ Debit/Credit entries (auto journal), party ledger
+  (customer/supplier debit-credit-balance), trial balance, totals.
+- Old data keeps working: new fields (accent colour, background, trash, debit/credit)
+  default safely when missing.

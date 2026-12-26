@@ -42,9 +42,9 @@ export function seedState() {
     ["Dhaka Agro Exports", "+880 2 9612345", "Dhaka"], ["MedSupply International", "+971 6 543 2109", "Sharjah"],
   ].map((s, i) => ({ id: id("s"), name: s[0], phone: s[1], email: "supplier" + (i + 1) + "@example.com", address: s[2], trn: "1003" + (456789012 + i), balance: [5420, 2180, 0, 940][i], status: "Active" }));
 
-  const line = (pi, qty) => { const p = products[pi]; return { productId: p.id, name: p.name, qty, price: p.price, cost: p.cost, vat: p.vat }; };
+  const line = (pi, qty) => { const p = products[pi]; return { productId: p.id, name: p.name, qty, price: p.price, cost: p.cost, vat: p.vat, unit: p.unit }; };
   const docTotal = (lines, discount = 0) => { const sub = lines.reduce((a, l) => a + l.qty * l.price, 0); const vat = lines.reduce((a, l) => a + l.qty * l.price * (l.vat || 0) / 100, 0); return { subtotal: +sub.toFixed(2), vat: +vat.toFixed(2), discount, total: +(sub + vat - discount).toFixed(2) }; };
-  const mkDoc = (type, party, off, lines, paidRatio, status) => { const t = docTotal(lines); return { id: id("doc"), type, number: type.replace(/[^A-Z]/gi, "").slice(0, 3).toUpperCase() + "-" + (1000 + n), partyId: party.id, party: party.name, date: d(off), dueDate: d(off - 14), lines, ...t, paid: +(t.total * paidRatio).toFixed(2), status, branch: "Head Office", currency: "AED", notes: "" }; };
+  const mkDoc = (type, party, off, lines, paidRatio, status) => { const t = docTotal(lines); return { id: id("doc"), type, number: type.replace(/[^A-Z]/gi, "").slice(0, 3).toUpperCase() + "-" + (1000 + n), partyId: party.id, party: party.name, partyDetails: { name: party.name, group: party.group || "", phone: party.phone || "", email: party.email || "", address: party.address || "", trn: party.trn || "", balance: party.balance || 0 }, date: d(off), dueDate: d(off - 14), lines, ...t, paid: +(t.total * paidRatio).toFixed(2), status, branch: "Head Office", currency: "AED", notes: "" }; };
 
   const sales = [
     mkDoc("Sales Invoice", customers[0], 0, [line(0, 20), line(1, 12)], 1, "Paid"),
@@ -66,7 +66,7 @@ export function seedState() {
 
   return {
     version: 1,
-    company: { name: "NEXORA ERP", legalName: "Nexora Trading LLC", trn: "100234567890003", email: "info@nexora.example", phone: "+971 4 000 0000", address: "Business Bay, Dubai, UAE", currency: "AED", country: "United Arab Emirates", vatRate: 5, businessType: "Supermarket / Retail", language: "en", theme: "light", invoicePrefix: "INV-", terms: "Payment due within 14 days." },
+    company: { name: "NEXORA ERP", legalName: "Nexora Trading LLC", trn: "100234567890003", email: "info@nexora.example", phone: "+971 4 000 0000", address: "Business Bay, Dubai, UAE", currency: "AED", country: "United Arab Emirates", vatRate: 5, businessType: "Supermarket / Retail", language: "en", theme: "light", accentColor: "#0a7a55", bgStyle: "mesh", invoicePrefix: "INV-", terms: "Payment due within 14 days." },
     companies: [{ id: id("co"), name: "Nexora Trading LLC", country: "UAE", currency: "AED", status: "Active" }, { id: id("co"), name: "Nexora Bangladesh Ltd", country: "Bangladesh", currency: "BDT", status: "Active" }],
     branches: [{ id: id("br"), name: "Head Office", city: "Dubai", manager: "Admin", status: "Active" }, { id: id("br"), name: "Sharjah Branch", city: "Sharjah", manager: "Branch Manager", status: "Active" }, { id: id("br"), name: "Dhaka Branch", city: "Dhaka", manager: "—", status: "Active" }],
     warehouses: [{ id: id("w"), name: "Main Warehouse", location: "Al Quoz, Dubai", status: "Active" }, { id: id("w"), name: "Warehouse B", location: "Industrial Area, Sharjah", status: "Active" }],
@@ -120,6 +120,12 @@ export function seedState() {
     production: [{ id: id("pr"), number: "PRO-1001", product: "Fresh Bread Loaf", qty: 200, date: d(1), status: "Completed", cost: 248 }, { id: id("pr"), number: "PRO-1002", product: "Fresh Bread Loaf", qty: 300, date: d(0), status: "In Progress", cost: 372 }],
     transfers: [{ id: id("tr"), date: d(2), product: "Basmati Rice 5kg", qty: 30, from: "Main Warehouse", to: "Warehouse B", status: "Completed" }],
     stockMoves: [{ id: id("sm"), date: d(1), product: "Basmati Rice 5kg", type: "Stock In", qty: 100, warehouse: "Main Warehouse", reference: purchases[0].number }],
+    debitCredits: [
+      { id: id("dc"), date: d(0), party: customers[2].name, account: "Accounts Receivable", type: "Debit", amount: 3860, method: "Credit (Due)", memo: "Customer due balance" },
+      { id: id("dc"), date: d(1), party: suppliers[0].name, account: "Accounts Payable", type: "Credit", amount: 5420, method: "Credit (Due)", memo: "Supplier payable balance" },
+      { id: id("dc"), date: d(2), party: customers[0].name, account: "Main Bank", type: "Credit", amount: 1240, method: "Bank Transfer", memo: "Payment received" },
+    ],
+    trash: [],
     notifications: [{ id: id("nt"), date: d(0), title: "Low stock alert", message: "USB-C Charger 65W is below reorder level.", read: false }],
     audit: [{ id: id("au"), date: new Date().toISOString(), user: "System", action: "Demo workspace created" }],
     counters: { invoice: 1006, purchase: 1004, production: 1003 },
