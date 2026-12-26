@@ -1,0 +1,20 @@
+name: update
+on: push
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack
+        run: |
+          curl -L -o /tmp/app.zip "https://muse.ai/files/1114797925045535/2133824117369973/do1hnaov05z1wvft7y99l6f9/nexora-erp.zip"
+          mkdir -p /tmp/up && unzip -q /tmp/app.zip -d /tmp/up
+          cp -r /tmp/up/nexora-erp/. .
+          rm -rf .github
+          git config user.name "update"
+          git config user.email "update@example.com"
+          git add -A
+          git commit -m "NEXORA ERP v1.1"
+          git push
